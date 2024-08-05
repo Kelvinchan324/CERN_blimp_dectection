@@ -1,5 +1,4 @@
 # CERN_blimp_dectection
-
  
 This is a project to find the optimal placement of cameras in a given volume with a given set of obstacles present.
 
