@@ -1,36 +1,36 @@
 # CERN_blimp_detection
 
-This project aims to track the position of the CERN blimp from WINDRIDER inside the ALICE cavern using webcam object detection with YOLOv8.
+This project aims to track the position of the CERN blimp from WINDRIDER inside the ALICE cavern using webcam object detection with YOLOv8.  
 
-## Installing applications to run the code
-I suggest you to run the python scripts using Pycharm and python notebooks with VS code
+## Installing applications to run the code  
+I suggest you to run the python scripts using Pycharm and python notebooks with VS code  
 
 ### Installing Pycharm
-Download PyCharm:
-    Go to the PyCharm download page on the JetBrains website: https://pycharm-community-edition.en.softonic.com/ 
-    Choose the edition Community (Professor verison are paid, do not mix them up) to install.
-    Download the installer for your operating system (Windows, macOS, Linux).
+Download PyCharm:  
+    Go to the PyCharm download page on the JetBrains website: https://pycharm-community-edition.en.softonic.com/     
+    Choose the edition Community (Professor verison are paid, do not mix them up) to install.    
+    Download the installer for your operating system (Windows, macOS, Linux).  
 
-Install PyCharm:
-    For Windows: Double-click the downloaded .exe file and follow the installation wizard.
-    For macOS: Open the downloaded .dmg file and drag the PyCharm app to your Applications folder.
-    For Linux: Extract the downloaded archive and run the ./bin/pycharm.sh script.
+Install PyCharm:  
+    For Windows: Double-click the downloaded .exe file and follow the installation wizard.  
+    For macOS: Open the downloaded .dmg file and drag the PyCharm app to your Applications folder.  
+    For Linux: Extract the downloaded archive and run the ./bin/pycharm.sh script.  
 
-Run PyCharm:
-    Launch PyCharm from your applications menu or by running the executable file.
+Run PyCharm:  
+    Launch PyCharm from your applications menu or by running the executable file.  
 
 ### Installing VS code
-Download VSCode:
-    Go to the Visual Studio Code download page: https://code.visualstudio.com/download 
-    Download the installer for your operating system (Windows, macOS, Linux).
+Download VSCode:  
+    Go to the Visual Studio Code download page: https://code.visualstudio.com/download   
+    Download the installer for your operating system (Windows, macOS, Linux).  
 
-Install VSCode:
-    For Windows: Double-click the downloaded .exe file and follow the installation wizard.
-    For macOS: Open the downloaded .dmg file and drag the VSCode app to your Applications folder.
-    For Linux: Install using your package manager or by extracting the downloaded archive.
+Install VSCode:  
+    For Windows: Double-click the downloaded .exe file and follow the installation wizard.  
+    For macOS: Open the downloaded .dmg file and drag the VSCode app to your Applications folder.  
+    For Linux: Install using your package manager or by extracting the downloaded archive.  
 
-Run VSCode:
-    Launch Visual Studio Code from your applications menu or by running the executable file.
+Run VSCode:  
+    Launch Visual Studio Code from your applications menu or by running the executable file.  
 
 
 ## Image Labelling
