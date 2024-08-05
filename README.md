@@ -32,6 +32,12 @@ Install VSCode:
 Run VSCode:  
     Launch Visual Studio Code from your applications menu or by running the executable file.  
 
+## Setting the enviroment 
+1. git clone this repo to your local machine 
+2. Open the project folder using Pycharm
+3. Double click on "requirements.txt" to check what packages are required to install
+4. 
+
 
 ## Image Labelling
 You can label your images using either Label Studio (recommended) or LabelImg.
