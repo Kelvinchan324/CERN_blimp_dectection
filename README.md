@@ -1,13 +1,48 @@
-# CERN_blimp_dectection
- 
-This is a project to find the optimal placement of cameras in a given volume with a given set of obstacles present.
+# CERN_blimp_detection
 
-In order to use the code in this project it is easiest to set up Anaconda.
+This project aims to track the position of the CERN blimp from WINDRIDER inside the ALICE cavern using webcam object detection with YOLOv8.
 
-First, clone this repo onto your machine using git clone ...
+## Installing applications to run the code
+I suggest you to run the python scripts using Pycharm and python notebooks with VS code
 
-Then, you can use the command conda env create -f environment.yml to install the dependencies for the project.
+### Installing Pycharm
+Download PyCharm:
+    Go to the PyCharm download page on the JetBrains website: https://pycharm-community-edition.en.softonic.com/ 
+    Choose the edition Community (Professor verison are paid, do not mix them up) to install.
+    Download the installer for your operating system (Windows, macOS, Linux).
 
-Use conda activate cern_camera_placement to activate the newly created conda environment.
+Install PyCharm:
+    For Windows: Double-click the downloaded .exe file and follow the installation wizard.
+    For macOS: Open the downloaded .dmg file and drag the PyCharm app to your Applications folder.
+    For Linux: Extract the downloaded archive and run the ./bin/pycharm.sh script.
 
-Then simply run python NAME_OF_SCRIPT.py for any of the top-level scripts in the project
+Run PyCharm:
+    Launch PyCharm from your applications menu or by running the executable file.
+
+### Installing VS code
+Download VSCode:
+    Go to the Visual Studio Code download page: https://code.visualstudio.com/download 
+    Download the installer for your operating system (Windows, macOS, Linux).
+
+Install VSCode:
+    For Windows: Double-click the downloaded .exe file and follow the installation wizard.
+    For macOS: Open the downloaded .dmg file and drag the VSCode app to your Applications folder.
+    For Linux: Install using your package manager or by extracting the downloaded archive.
+
+Run VSCode:
+    Launch Visual Studio Code from your applications menu or by running the executable file.
+
+
+## Image Labelling
+You can label your images using either Label Studio (recommended) or LabelImg.
+
+### Installing Label Studio (recommended) -- It is more userfriendly than labelImg
+To install Label Studio, follow these steps:
+
+1. Press "WIN+R" and search cmd on WIndows and press "ok" 
+2. Open the command prompt in Windows
+3. Install Label Studio using pip: type "pip install label-studio" in cmd
+4. Type "label-studio" to start Label Studio
+5. You should see the Label Studio Browser pop up
+
+### Installing labelImg -- You can run directly with the python notebook
