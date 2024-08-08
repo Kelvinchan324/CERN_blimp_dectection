@@ -130,10 +130,15 @@ Here are the list of all packages I have:
 | ultralytics-thop          | 2.0.0      |
 | urllib3                   | 2.2.2      |
 | wcwidth                   | 0.2.13     |
+
 ## Image collection with webcam
 I wrote a python script so that if we have a camera system in a room or inside the detector cavern, we can take photos of the blimp  automatically
 Steps to follow:
-1. 
+1. Open "photo_capure.py" with either Pycharm or VS code
+2. Modify the parameters to suit you case with the valuables below
+![alt text](Figures/image-6.png)
+Figure 2: Valuables for custom photo capturing
+3. The script will take the photos for youo, check the output files 
 
 ## Image Labelling
 You can label your images using either Label Studio (recommended) or LabelImg.
@@ -147,7 +152,7 @@ To install Label Studio, follow these steps:
 4. Type "label-studio" to start Label Studio
 5. You should see the Label Studio Browser pop up
 ![alt text](Figures/image-1.png)
-Figure 2: label studio GUI 
+Figure 3: label studio GUI 
 ### Installing labelImg -- You can run directly with the python notebook
 To install labelImg, follow these steps:
 
@@ -155,7 +160,7 @@ To install labelImg, follow these steps:
 2. Run all cells
 3. you should see the labelImg windows pop up
 ![alt text](Figures/image-2.png)
-Figure 3:LabelImg GUI 
+Figure 4:LabelImg GUI 
 4. You can run only the last cell to open the software later
 
 ### Image labeling with label studio (recommended)
@@ -164,16 +169,16 @@ Figure 3:LabelImg GUI
 3. Then  you will need to import phootos into the project
 4. Press "Import" and open all the photos for the project
 ![alt text](Figures/image-3.png)
-Figure 4: Project view in label studio
+Figure 5: Project view in label studio
 5. You should see all the photos imported to the project, you can checck the status of the photos
 6. Click on "Settings" then "Labeling interface" to setup the labeling environment
 7. Choose "Browse Template" and find the labeling typr that suits the project. Boxes labeling in my case
 8. Add the Label names (The class: blimp)
 ![alt text](Figures/image-5.png)
-Figure 5: Labeling Interface setting
+Figure 6: Labeling Interface setting
 9. Click "Label All Tasks" to label the photos, label studio will open all the unlabeled tasks for you
 ![alt text](Figures/image-4.png)
-Figure 6: Labeling windows in label studuio
+Figure 7: Labeling windows in label studuio
 10. Click the number that is assoitated with the class (1 for blimp)
 11. Draw the bound box where you see the blimp or object is
 12. Click "Submit" and move on to the next photo
@@ -203,6 +208,29 @@ In a object detection model training, you need to prepare three types of images 
  4. There is also a "data.yaml" file that allows the training script (main.py) to find the images and labels location as well as the class number and names
 
  ## Model training
+1. Open "main.py" in Pycharm
+2. The script will determine if you can use GPU with the matching packages (torch and cuda)
+3. Try typing this if you have a GPU but packages do not match "pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124"
+4. Paste your "data.yaml" file location with all the dataset indormation for CERN_blimp_photo_path 
+5. Please use absolute path instead of a relative path 
+6. you can choose the epochs and image size in model.train function
+model.train(data=CERN_blimp_photo_path, epochs=100, imgsz=1080) allows you train the dataset in local storage
+model.train(data="https://app.roboflow.com/ds/npaGxwz9tC?key=ja10ypscWQ", epochs=100, imgsz=640) allows you to train dataset in roboflow
+model.train(data="coco8.yaml", epochs=100, imgsz=640) is for training the pretrained dataset from YOLO
+7. Press "Run" if you configured all the parameters 
+8. The script first prints out if you are using GPU (conda) or CPU (cpu) and scans for the images in the dataset
+![alt text](Figures/image-7.png)
+Figure 8: model trainig output 1 (GPU/CPU & Init)
+9. This is the output when the script is scanning for dataset, sometimes some photos are corrupt, the script will try to fix. Not a big deal if you have a lot of images
+![alt text](Figures/image-8.png)
+Figure 8: model trainig output 1 (downloading dataset)
+10. This is the output when the script starts training, it goes through all the epoch and gives you some basic training data
+![alt text](Figures/image-9.png)
+Figure 8: model trainig output 1 (training 1st epoch)
+11. The model is finished when it trains all apoch (100 in my case)
+12. It will output the results under "runs" -> "detect"
+13. You can find some training graphs and the model there
+14. To review the data, read the graphs
 
  ## Running the model prediction with webcam
 

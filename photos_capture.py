@@ -12,6 +12,8 @@ import time
 # Defining the labels and the number
 labels = ['blimp'] #The class of object
 number_images = 20 #how many photos are taken for each class
+wait_time = 5 #time to wait before capturing the photo
+photo_capture_time = 2 #time to wait before capturing the next photo
 image_path = os.path.join('dataset', 'images', 'collected_images') # Setting the folder path to store images
 #------------------------------------------------------------------------------------#
 
@@ -33,7 +35,7 @@ for label in labels:
 for label in labels:
     capture = cv2.VideoCapture(0) #capturing photo using the camera (connects to camera)
     print ('Collecting image for {}'.format(label))
-    time.sleep(5)
+    time.sleep(wait_time)
 
     #capture all the photos for the labels (loop through all)
     for image_index in range (number_images):
@@ -44,7 +46,7 @@ for label in labels:
         cv2.imwrite(image_name,frame)
         cv2.imshow('frame', frame)
 
-        time.sleep(2)
+        time.sleep(photo_capture_time) #wait for some time before capturing
 
         if cv2.waitKey(1) & 0xFF == ord('q'): #if click 'q' on the keyboard, the capture stops
             break
