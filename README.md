@@ -39,8 +39,96 @@ Run VSCode:
 4. Click on "Settings" under "File" tab at the top left corner (or use shortcut key Ctrl+Alt+S)
 5. Click on "Python Interpreter" under "Project: objecct_detection_YOLO_2024"
 6. You should see the Python Interpreter and all the packages installed on the right hand side of the window.
-7. I am using Python3.10 inside the vitrual environment
 ![alt text](image.png)
+Figure 1: Windows of Python Interpreter Settings
+7. I am using Python3.10 inside the vitrual environment
+8. You can press the "+" tab to add packages and "-" to delete pacckages
+9. Add all the packages inside the requirements.txt file
+10. You should get all of the packages below, if you just add the ones you don't have (you will get a error of  no module if you lack some packages)
+
+Here are the list of all packages I have:
+PAckage:                    Version
+Jinja2:	                    3.1.3
+MarkupSafe:	                2.1.5
+PyQt5:	                    5.15.11
+PyQt5-Qt5:	                5.15.2
+PyQt5-sip:	                12.15.0
+PyYAML:	                    6.0.1	
+antlr4-python3-runtime:	    4.9.3
+asttokens:	                2.4.1
+certifi:                	2024.7.4
+charset-normalizer:	        3.3.2
+colorama:	                0.4.6
+comm:	                    0.2.2
+contourpy:	                1.2.1
+cvzone:	                    1.5.6
+cycler:	                    0.12.1
+debugpy:	                1.8.2	
+decorator:	                5.1.1	
+exceptiongroup:	            1.2.2
+executing:	                2.0.1	
+filelock:	                3.13.1	
+filterpy:	                1.4.5
+fonttools:              	4.53.1	
+fsspec:	                    2024.2.0	
+hydra-core:	                1.3.2	
+idna:	                    3.7	
+imageio:	                2.34.2	
+ipykernel:	                6.29.5	
+ipython:	                8.26.0	
+jedi:	                    0.19.1	
+jupyter-client:	            8.6.2	
+jupyter-core:	            5.7.2
+kiwisolver:	                1.4.5
+lap:	                    0.4.0	
+lxml:	                    5.2.2	
+matplotlib:	                3.9.1	
+matplotlib-inline:      	0.1.7	
+mpmath:	                    1.3.0	
+nest-asyncio:	            1.6.0	
+networkx:	                3.2.1	
+numpy:	                    1.26.4	
+omegaconf:              	2.3.0	
+opencv-python:	            4.10.0.84	
+packaging:	                24.1	
+pandas:                 	2.2.2	
+parso:	                    0.8.4	
+pillow:	                    10.2.0	
+pip:	                    22.3.1	
+platformdirs:	            4.2.2	
+prompt-toolkit:         	3.0.47	
+psutil:	                    6.0.0	
+pure-eval:	                0.2.3	
+py-cpuinfo:	                9.0.0	
+pygments:               	2.18.0
+pyparsing:	                3.1.2	
+python-dateutil:	        2.9.0.post0	
+pytz:	                    2024.1	
+pywavelets:	                1.6.0	
+pywin32:	                306	
+pyzmq:                  	26.0.3	
+requests:	                2.32.3	
+scikit-image:	            0.19.3
+scipy:	                    1.14.0	
+seaborn:	                0.13.2	
+setuptools:	                65.5.0	
+six:	                    1.16.0	
+stack-data:	                0.6.3	
+sympy:	                    1.12	
+tifffile:	                2024.7.24
+torch:                  	2.4.0+cu124	
+torchaudio:	                2.4.0+cu124	
+torchvision:	            0.19.0+cu124	
+tornado:	                6.4.1	
+tqdm:	                    4.66.4
+traitlets:	                5.14.3	
+typing-extensions:        	4.9.0	
+tzdata:	                    2024.1	
+ultralytics:	            8.2.69	
+ultralytics-thop:	        2.0.0
+urllib3:	                2.2.2	
+wcwidth:                  	0.2.13	
+
 
 
 ## Image Labelling
@@ -54,5 +142,38 @@ To install Label Studio, follow these steps:
 3. Install Label Studio using pip: type "pip install label-studio" in cmd
 4. Type "label-studio" to start Label Studio
 5. You should see the Label Studio Browser pop up
-
+![alt text](image-1.png)
+Figure 2: label studio GUI 
 ### Installing labelImg -- You can run directly with the python notebook
+To install labelImg, follow these steps:
+
+1. Open the "label_lauch.ipynb" notebook inside the folder with VS code
+2. Run all cells
+3. you should see the labelImg windows pop up
+![alt text](image-2.png)
+Figure 3:LabelImg GUI 
+4. You can run only the last cell to open the software later
+
+### Image labeling with label studio (recommended)
+1. Click "Create" to create a new project
+2. Name your project and click "save"
+3. Then  you will need to import phootos into the project
+4. Press "Import" and open all the photos for the project
+![alt text](image-3.png)
+Figure 4: Project view in label studio
+5. You should see all the photos imported to the project, you can checck the status of the photos
+6. Click on "Settings" then "Labeling interface" to setup the labeling environment
+7. Choose "Browse Template" and find the labeling typr that suits the project. Boxes labeling in my case
+8. Add the Label names (The class: blimp)
+![alt text](image-5.png)
+Figure 5: Labeling Interface setting
+9. Click "Label All Tasks" to label the photos, label studio will open all the unlabeled tasks for you
+![alt text](image-4.png)
+Figure 6: Labeling windows in label studuio
+10. Click the number that is assoitated with the class (1 for blimp)
+11. Draw the bound box where you see the blimp or object is
+12. Click "Submit" and move on to the next photo
+
+### Image labeling with labelImg
+1. Run the last cell from the "labelImg_lanuch.ipynb" notebook if it was aleady installed
+2. 
