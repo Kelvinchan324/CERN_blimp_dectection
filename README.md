@@ -36,7 +36,11 @@ Run VSCode:
 1. git clone this repo to your local machine 
 2. Open the project folder using Pycharm
 3. Double click on "requirements.txt" to check what packages are required to install
-4. 
+4. Click on "Settings" under "File" tab at the top left corner (or use shortcut key Ctrl+Alt+S)
+5. Click on "Python Interpreter" under "Project: objecct_detection_YOLO_2024"
+6. You should see the Python Interpreter and all the packages installed on the right hand side of the window.
+7. I am using Python3.10 inside the vitrual environment
+![alt text](image.png)
 
 
 ## Image Labelling
