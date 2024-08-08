@@ -1,6 +1,7 @@
 # CERN_blimp_detection
 
 This project aims to track the position of the CERN blimp from WINDRIDER inside the ALICE cavern using webcam object detection with YOLOv8.  
+Result Videos: https://cernbox.cern.ch/s/EieIIwDQ6TYMoNk
 
 ## Installing applications to run the code  
 I suggest you to run the python scripts using Pycharm and python notebooks with VS code  
@@ -232,6 +233,48 @@ Figure 8: model trainig output 1 (training 1st epoch)
 13. You can find some training graphs and the model there
 14. To review the data, read the graphs
 
+If you don't understand the graphs, you can read:
+https://www.v7labs.com/blog/confusion-matrix-guide for Confusion matrix and F1-score
+https://github.com/ultralytics/yolov5/issues/2180  for box loss and others
+
  ## Running the model prediction with webcam
+1. Open "blimp_detection.py" in Pycharm under "blimp_detection"
+2. Uncomment the Webcam video settings
+cap = cv2.VideoCapture(0)
+cap.set(3,1280)
+cap.set (4, 720)
+3. Choose the model you want to run (Change the train file)
+model = YOLO("../runs/detect/train (new_nlimp_600_100_54)/weights/best.pt") # Choose Model here
+
+4. Press "Run"
 
  ## Running the model prediction with videos
+1. Open "blimp_detection.py" in Pycharm under "blimp_detection"
+2. Uncomment the import video settings
+cap = cv2.VideoCapture("./videos/2024-08-06 12-25-53.mkv") # Chnage the name here to import another video
+
+3. Choose the model you want to run (Change the train file)
+model = YOLO("../runs/detect/train (new_nlimp_600_100_54)/weights/best.pt") # Choose Model here
+
+4. Press "Run"
+
+## Files explaination:
+Programs:
+main.py: Run on Pycharm for training a new model with dataset (output train files under run)
+photos_capture.py: Run on Pycharm or VS code to take photos automatically (output photos in path location set in script)
+labelImg_lanch.ippynb: python notebook used on VS code to open labelImg for image labeling
+
+Programs under "blimp_detection":
+blimp_detection: Main pretection script for object detection
+blimp_detection_demo: A copy of the "blimp_detection" script when I haven't train the model which used the YOLO pretrained COCO8 model for detecting person
+
+Folders:
+blimp_detection: storing all importatant files for the blimp detection
+runs -> detect: storing the output train folders from main.py
+dataset: storing the labelImg package (not really the dataset for training)
+YOLO_weights: storing pretrained YOLO models
+Figures -> storing Readme figures
+
+Folders under "blimp_detection":
+dataset: storing the images and labels for dataset training (used in main.py)
+videos: storing videos for testing
