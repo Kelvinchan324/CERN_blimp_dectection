@@ -32,6 +32,9 @@ while True:
             x1,y1,x2,y2 = box.xyxy[0]
             x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2) # Turning the tensor received into integers
             w, h = x2-x1, y2-y1
+            
+            
+            
 
             # displaying the class fox for cv2
             # print(x1, y1, x2, y2)
@@ -45,7 +48,7 @@ while True:
             # displaying the class fox for cvzone
             cvzone.cornerRect(img, (x1, y1, w, h))
             # Text box settings and making sure it won't go out of screen
-            cvzone.putTextRect(img, f'{classNames[cls]}{conf} | x:{x1+w/2} y:{y1+h/2}', (max(60, x1), max(35, y1)), scale=1,
+            cvzone.putTextRect(img, f'{classNames[cls]}{conf} | x:{(x1+w/2)-640} y:{(y1+h/2)-360}', (max(60, x1), max(35, y1)), scale=1,
                                    thickness=1)
             print (f'{classNames[cls]}: at x: {x1+w/2}, y: {y1+h/2}')
 
