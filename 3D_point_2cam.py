@@ -5,19 +5,19 @@ import matplotlib.pyplot as plt
 # Creating two 2D points in two camera views and triangulating them to get the 3D point 
 
 # Given two 2D points in two camera views
-x1, y1 = 20, 30 # x and y coordinates of the first camera view
-x2, y2 = 30, -30 # x and y coordinates of the second camera view 
+x1, y1 = 0, 0 # x and y coordinates of the first camera view
+x2, y2 = 0, 0 # x and y coordinates of the second camera view 
 
 # Create two planes in the 3D space to represent the two camera views
 # Camera center points
 cam1_x, cam1_y, cam1_z = 0, 0, 0 # Camera 1 at the origin
-cam2_x, cam2_y, cam2_z = 100, 100, 100 # Camera 2 at (1, 0, 0)
+cam2_x, cam2_y, cam2_z = 100,100,100  # Camera 2 at (1, 0, 0)
 
 #Define camera pitch, yaw, and roll (rotation) angles in degrees
 # Pitch: Rotation around the x-axis
 # Yaw: Rotation around the z-axis
 # Roll: Rotation around the y-axis
-cam1_pitch, cam1_yaw, cam1_roll = 70, 50, 0
+cam1_pitch, cam1_yaw, cam1_roll = 90, 45, 0
 cam2_pitch, cam2_yaw, cam2_roll = 0, 0, 0
 
 #Then plot a rectangle 2D plane in the 3D space using the camera center positions and rotations
@@ -123,6 +123,12 @@ ax.scatter(point2[0], point2[1], point2[2], c='b', marker='o')
 normal_vector1 = np.cross(rect1[1] - rect1[0], rect1[2] - rect1[0])
 normal_vector2 = np.cross(rect2[1] - rect2[0], rect2[2] - rect2[0])
 
+
+# if they intersect, then calculate the intersection point
+# The intersection point is the point on the normal vector from plane 2 which has the same z position as the normal vector from plane 1
+
+
+
 # plot the noraml vector that is crossing the points
 ax.quiver(point1[0], point1[1], point1[2], normal_vector1[0], normal_vector1[1], normal_vector1[2], color='r')
 ax.quiver(point2[0], point2[1], point2[2], normal_vector2[0], normal_vector2[1], normal_vector2[2], color='b')
@@ -160,8 +166,8 @@ ax.plot([projection_point1[0], triangulated_point_1[0]], [projection_point1[1], 
 ax.plot([projection_point2[0], triangulated_point_2[0]], [projection_point2[1], triangulated_point_2[1]], [projection_point2[2], triangulated_point_2[2]], 'k--')
 ax.plot([projection_point[0], triangulated_point[0]], [projection_point[1], triangulated_point[1]], [projection_point[2], triangulated_point[2]], 'k--')
 # Plot the text corresponding of coordinates of the projection point on plane 2
-ax.text(projection_point[0], projection_point[1], projection_point[2], "(%.1f, %.1f, %.1f)" % (projection_point[0], projection_point[1], projection_point[2]))
-ax.text(triangulated_point[0], triangulated_point[1], triangulated_point[2], "(%.1f, %.1f, %.1f)" % (triangulated_point[0], triangulated_point[1], triangulated_point[2]))
+# ax.text(projection_point[0], projection_point[1], projection_point[2], "(%.1f, %.1f, %.1f)" % (projection_point[0], projection_point[1], projection_point[2]))
+# ax.text(triangulated_point[0], triangulated_point[1], triangulated_point[2], "(%.1f, %.1f, %.1f)" % (triangulated_point[0], triangulated_point[1], triangulated_point[2]))
 
 
 # plot the point on the normal vector from plane 2 which has the same z position as the normal vector from plane 1
@@ -171,15 +177,20 @@ sphere_point1 = ax.scatter(point2[0],point2[1], triangulated_point[2], c='b', ma
 # sphere_distance = ax.plot([point2[0], triangulated_point[0]], [point2[1], triangulated_point[1]], [point1[2], triangulated_point[2]], 'k--')
 
 sphere_point = ([point2[0],point2[1], triangulated_point[2]])
-# Calculate sphere distance
 distance = np.linalg.norm(triangulated_point - sphere_point)
+# Add a middle point between the triangulated point and sphere point
+blimp_point = np.array([(triangulated_point[0] + sphere_point[0]) / 2, (triangulated_point[1] + sphere_point[1]) / 2, (triangulated_point[2] + sphere_point[2]) / 2]) 
+ax.scatter(blimp_point[0], blimp_point[1], blimp_point[2], c='k', marker='o')
+ax.text(blimp_point[0], blimp_point[1], blimp_point[2], "(%.1f, %.1f, %.1f)Error: (%.1f)" % (blimp_point[0], blimp_point[1], blimp_point[2],distance))
+# Calculate sphere distance
+
 
 # Draw a sphere has the center at the triangulated point and the radius is the distance between the triangulated point and the normal vector from plane 2
 u = np.linspace(0, 2 * np.pi, 100)
 v = np.linspace(0, np.pi, 100)
-x = triangulated_point[0] + distance * np.outer(np.cos(u), np.sin(v))
-y = triangulated_point[1] + distance * np.outer(np.sin(u), np.sin(v))
-z = triangulated_point[2] + distance * np.outer(np.ones(np.size(u)), np.cos(v))
+x = blimp_point[0] + distance * np.outer(np.cos(u), np.sin(v))
+y = blimp_point[1] + distance * np.outer(np.sin(u), np.sin(v))
+z = blimp_point[2] + distance * np.outer(np.ones(np.size(u)), np.cos(v))
 ax.plot_surface(x, y, z, color='g', alpha=0.5)
 
 
@@ -197,7 +208,7 @@ plt.show()
 # First print the positions and rotations of the cameras
 print("#" * 50)
 print("Blimp is located at:")
-print("Position: (%.1f, %.1f, %.1f)" % (triangulated_point[0], triangulated_point[1], triangulated_point[2]))
+print("Position: (%.1f, %.1f, %.1f)" % (blimp_point[0], blimp_point[1], blimp_point[2]))
 print("Error: %.1f" % distance)
 
 print("#" * 50)
