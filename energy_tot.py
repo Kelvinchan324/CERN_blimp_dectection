@@ -1,4 +1,4 @@
-import matplotlib as plt
+import matplotlib.pyplot as plt
 import numpy as np
 
 # MiniPix TimePix 3
@@ -26,8 +26,19 @@ x = np.arange(energy_threshold, 81)
 
 
 tot = a*x + b - c/(x - t)
-
+plt.title('Energy vs ToT')
 plt.plot(x, tot)
+
 plt.xlabel('Energy (kEV)')
-plt.ylabel('ToT')
+plt.ylabel('Time-over-threshold (ToT)')
 plt.show()
+
+# converting the energy into dose
+dose = tot * 0.1  # assuming a conversion factor of 0.1 (arbitrary value)
+plt.title('Dose vs ToT')
+plt.plot(tot, dose)
+
+plt.xlabel('Time-over-threshold (ToT)')
+plt.ylabel('Dose')
+plt.show()
+
