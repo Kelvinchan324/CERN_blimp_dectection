@@ -1,14 +1,29 @@
-# CERN WINDRIDER Blimp Detection & 3D Localization
+# CERN Windreiter Blimp Detection & 3D Localization
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF?logo=yolo&logoColor=black)
 ![OpenCV](https://img.shields.io/badge/OpenCV-3D%20Triangulation-5C3EE8?logo=opencv&logoColor=white)
-![CERN](https://img.shields.io/badge/CERN-ALICE%20Cavern-0053A1)
+![CERN](https://img.shields.io/badge/CERN-EP%20R%26D%20·%20ALICE%20Cavern-0053A1)
+[![Research Report](https://img.shields.io/badge/Paper-CERN%20EP%20R%26D%20Report%202024-b31b1b?logo=adobeacrobatreader&logoColor=white)](paper/cern-aerial-robotics-hep-report-2024.pdf)
 
 **Author:** Kelvin Chan Chi Kit ([Portfolio](https://kelvinchanchikit.com/) · [GitHub](https://github.com/Kelvinchan324))  
+**Supervisors:** Francesco Mazzei, Paolo Francesco Scaramuzzino & Corrado Gargiulo (CERN EP–DT / EP R&D)  
+**Research Report (PDF):** [**Advancements on Aerial Robotic Systems and Sensor Technologies for Future HEP Detectors (2024)**](paper/cern-aerial-robotics-hep-report-2024.pdf)  
 **Result Videos (CERNBox):** https://cernbox.cern.ch/s/EieIIwDQ6TYMoNk
 
-Real-time visual detection and multi-camera **3D triangulation** pipeline for tracking the **CERN WINDRIDER blimp** inside the **ALICE detector cavern**, built with custom-trained **YOLOv8** models and OpenCV projective geometry. Developed during a CERN Summer Student research project supporting aerial radiation mapping with an onboard **ADVACAM MiniPIX Timepix3** pixel detector.
+Real-time visual detection and multi-camera **3D triangulation** pipeline for tracking the **CERN EP R&D / Windreiter** Lighter-than-Air (LtA) indoor blimp inside the **ALICE detector cavern**, built with custom-trained **YOLOv8** models and OpenCV projective geometry. Developed as part of the **CERN Summer Student 2024** research project supporting autonomous aerial inspection and real-time radiation mapping with a 41 g onboard **ADVACAM MiniPIX Timepix3** silicon pixel detector.
+
+---
+
+## Research Paper
+
+> **Advancements on Aerial Robotic Systems and Sensor Technologies for Future HEP Detectors**  
+> *Chan Chi Kit — CERN EP R&D Summer Student Project Report, 2024*  
+> Supervisors: Francesco Mazzei (CERN, University of Rome Tor Vergata), Paolo Francesco Scaramuzzino (CERN), Corrado Gargiulo (CERN)  
+> **[Read Full Report (PDF, 29 pages)](paper/cern-aerial-robotics-hep-report-2024.pdf)**
+
+**Abstract:**  
+The European Organization for Nuclear Research (CERN) has pioneered the development of a robotic Lighter-than-Air (LtA) Unmanned Aerial Vehicle (UAV), specifically an indoor blimp (developed with Windreiter), aimed at mitigating radiation exposure risks for human personnel and optimizing detector uptime in future High Energy Physics (HEP) caverns. Because the blimp has a strict 200 g payload budget in a GNSS-denied environment, this report presents (1) the evolution of a deep-learning YOLOv8 blimp detection model integrated into an external multi-camera 3D triangulation localization system, and (2) the hardware/software integration and Time-over-Threshold (ToT) energy calibration of a 41 g ADVACAM MiniPIX Timepix3 hybrid silicon pixel detector ($256 \times 256$ pixels, $55\,\mu\text{m}$ pitch, $500\,\mu\text{m}$ Si) interfaced via Raspberry Pi alongside the blimp's onboard Arduino Nano 33 IoT flight electronics.
 
 ---
 
@@ -16,7 +31,7 @@ Real-time visual detection and multi-camera **3D triangulation** pipeline for tr
 
 ![YOLOv8 Validation Predictions on CERN ALICE Cavern and Multi-View Lab Footage](docs/results/val_predictions.jpg)
 
-*Validation predictions from the best custom YOLOv8n model (`imgsz=1080`, 754-image dataset) detecting the silver WINDRIDER blimp inside the ALICE detector cavern (top-left) and across synchronized 4-camera indoor tracking views.*
+*Validation predictions from the best custom YOLOv8n model (`20240808-py`, `imgsz=1080`, 754-image dataset) detecting the silver Windreiter blimp inside the ALICE detector cavern (top-left) and across synchronized 4-camera Windreiter flight-hall views.*
 
 ---
 
@@ -43,15 +58,15 @@ flowchart LR
 
 ## Model Benchmarks & Iterative Training Results
 
-The detector was iteratively scaled from a 14-image proof of concept to a **754-image custom dataset** (`600 train / 100 val / 54 test`) spanning both ALICE cavern and multi-camera test-hall conditions. All runs trained `yolov8n.pt` for 100 epochs:
+The detector was iteratively scaled from generic online blimp datasets to a **754-image domain-specific dataset** (`600 train / 100 val / 54 test`) captured inside the **CERN ALICE cavern** and **Windreiter's test facility**. All local runs trained `yolov8n.pt` for 100 epochs (corresponding to Table 1 & Appendix A of the [research report](paper/cern-aerial-robotics-hep-report-2024.pdf)):
 
-| Experiment Run | Dataset Split (`train / val / test`) | Image Size | Best Epoch | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `train254 (old_blimp_12_1_1)` | 12 / 1 / 1 *(initial baseline)* | 640 | 100 | 0.3% | 100.0% | 33.2% | 10.6% |
-| `train8 (old_blimp_184_30_10)` | 184 / 30 / 10 | 1080 | 60 | 99.4% | 100.0% | 99.5% | **85.2%** |
-| `train9 (old_blimp_287_70_24)` | 287 / 70 / 24 | 1080 | 83 | 99.97% | 100.0% | 99.5% | 81.8% |
-| **`train (new_blimp_600_100_54)`** *(recommended)* | **600 / 100 / 54** | **1080** | **71** | **99.98%** | **100.0%** | **99.5%** | **81.9%** |
-| `train3 (roboflow_dataset)` | Roboflow benchmark | 640 | 38 | 99.89% | 100.0% | 99.5% | 99.5% |
+| Report Model ID | Repo Run Folder | Dataset (`train / val / test`) | Image Size | Best Epoch | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 | Real-World Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `20240731-py` | `train3 (roboflow_dataset)` | 5595 / 69 / 230 *(generic)* | 640 | 38 | 99.89% | 100.0% | 99.5% | 99.5% | High validation score, but severe false positives (chairs/walls) in real indoor video |
+| `20240802-py` | `train254 (old_blimp_12_1_1)` | 12 / 1 / 1 *(ALICE cavern)* | 640 | 100 | 0.3% | 100.0% | 33.2% | 10.6% | First cavern-specific test; low confidence & loses track on rapid motion |
+| `20240806-py` | `train8 (old_blimp_184_30_10)` | 184 / 30 / 10 *(ALICE + Windreiter)* | 1080 | 60 | 99.4% | 100.0% | 99.5% | **85.2%** | Stable tracking (~0.9 conf) in bright ALICE cavern; struggled in dark/partial views |
+| `20240807-py` | `train9 (old_blimp_287_70_24)` | 287 / 70 / 24 *(ALICE + Windreiter)* | 1080 | 83 | 99.97% | 100.0% | 99.5% | 81.8% | Generalizes cleanly across both 2022 ALICE cavern & 2024 Windreiter blimp designs |
+| **`20240808-py`** *(recommended)* | **`train (new_blimp_600_100_54)`** | **600 / 100 / 54** *(ALICE + Windreiter)* | **1080** | **71** | **99.98%** | **100.0%** | **99.5%** | **81.9%** | **Best overall recall on partially occluded & low-light blimp views (~0.9 conf)** |
 
 ### Training Curves & Evaluation Diagnostics (`new_blimp_600_100_54`)
 
@@ -131,6 +146,8 @@ python src/tools/minipix_tot_calibration.py
 CERN_blimp_dectection/
 ├── README.md
 ├── requirements.txt
+├── paper/
+│   └── cern-aerial-robotics-hep-report-2024.pdf  # CERN EP R&D Summer Student Report (2024)
 ├── docs/
 │   ├── SETUP_AND_LABELING.md              # Step-by-step IDE, Label Studio & LabelImg guide
 │   ├── figures/                           # Screenshots for the setup & labeling guide
@@ -161,7 +178,23 @@ For an illustrated walkthrough covering PyCharm / VS Code setup, automated photo
 
 ---
 
+## Citation
+
+If you reference this code or report, please cite:
+
+```bibtex
+@techreport{chan2024cernblimp,
+  author      = {Chan, Chi Kit},
+  title       = {Advancements on Aerial Robotic Systems and Sensor Technologies for Future HEP Detectors},
+  institution = {CERN, Experimental Physics R\&D Programme (EP R\&D)},
+  type        = {Summer Student Project Report},
+  year        = {2024},
+  note        = {Supervisors: Francesco Mazzei, Paolo Francesco Scaramuzzino, and Corrado Gargiulo}
+}
+```
+
 ## References
+- F. Mazzei, L. Teofili, et al., *"Mission analysis, dynamics and robust control of an indoor blimp in a CERN detector magnetic environment,"* *Frontiers in Robotics and AI*, Vol. 10 (2023)
 - Ultralytics YOLOv8 Documentation — https://docs.ultralytics.com/
 - J. Jakůbek, *"Precise energy calibration of pixel detector working in time-over-threshold mode,"* *Nuclear Instruments and Methods in Physics Research Section A*, Vol. 633, Suppl. 1, pp. S262–S266 (2011)
 - OpenCV Multi-View Geometry (`cv2.triangulatePoints`) — https://docs.opencv.org/
