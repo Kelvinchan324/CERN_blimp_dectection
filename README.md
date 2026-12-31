@@ -1,10 +1,19 @@
+<div align="center">
+
 # CERN Windreiter Blimp Detection & 3D Localization
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF?logo=yolo&logoColor=black)
-![OpenCV](https://img.shields.io/badge/OpenCV-3D%20Triangulation-5C3EE8?logo=opencv&logoColor=white)
-![CERN](https://img.shields.io/badge/CERN-EP%20R%26D%20·%20ALICE%20Cavern-0053A1)
-[![Research Report](https://img.shields.io/badge/Paper-CERN%20EP%20R%26D%20Report%202024-b31b1b?logo=adobeacrobatreader&logoColor=white)](paper/cern-aerial-robotics-hep-report-2024.pdf)
+*Real-time YOLOv8 detection and multi-camera 3D triangulation for CERN's autonomous indoor inspection blimp inside the ALICE detector cavern.*
+
+[![RESEARCH REPORT](https://img.shields.io/badge/PAPER-CERN%20EP%20R%26D%20REPORT%202024-EF4444?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/cern-aerial-robotics-hep-report-2024.pdf)
+[![RESULT VIDEOS](https://img.shields.io/badge/RESULT%20VIDEOS-CERNBOX-0EA5E9?style=for-the-badge&logo=cern&logoColor=white)](https://cernbox.cern.ch/s/EieIIwDQ6TYMoNk)
+<br/>
+[![YOLOV8](https://img.shields.io/badge/YOLOv8-99.5%25%20mAP%400.5-10B981?style=for-the-badge&logo=yolo&logoColor=white)](#detection-showcase-alice-cavern--multi-camera-flight-lab)
+[![OPENCV](https://img.shields.io/badge/OPENCV-3D%20TRIANGULATION-7C3AED?style=for-the-badge&logo=opencv&logoColor=white)](#system-architecture)
+[![LICENSE](https://img.shields.io/badge/LICENSE-MIT-3B82F6?style=for-the-badge)](LICENSE)
+
+</div>
+
+---
 
 **Author:** Kelvin Chan Chi Kit ([Portfolio](https://kelvinchanchikit.com/) · [GitHub](https://github.com/Kelvinchan324))  
 **Supervisors:** Francesco Mazzei, Paolo Francesco Scaramuzzino & Corrado Gargiulo (CERN EP–DT / EP R&D)  
