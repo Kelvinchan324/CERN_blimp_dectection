@@ -1,0 +1,18 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDEs & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Ultralytics caches & local outputs
+*.cache
+output.avi
+*.mkv
